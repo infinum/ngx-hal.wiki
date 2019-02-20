@@ -19,4 +19,4 @@ Once instantioated, `HalDocument` parses `rawResponse` and generates models and 
   * instances of `modelClass` class which is passed through the constructor
 
 * `pagination`: `Pagination`
-  * instance of `Pagination` class, TODO make a way to override Pagination class on DatastoreService level, and on ModelService level
+  * instance of [`Pagination`](Pagination) class, TODO make a way to override Pagination class on DatastoreService level, and on ModelService level

@@ -4,6 +4,7 @@
   * [DatastoreService](DatastoreService)
   * [HalModel](HalModel)
   * [HalDocument](HalDocument)
+  * [Pagination](Pagination)
 * Decorators
   * [DatastoreConfig](DatastoreConfig)
   * [ModelConfig](ModelConfig)
