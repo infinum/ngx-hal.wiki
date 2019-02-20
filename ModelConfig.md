@@ -1,0 +1,20 @@
+A decorator used for configuring a model. It takes one argument, [`ModelOptions`](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/model-options.interface.ts). The argument interface and the default values can be checked [`here`](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/model-options.interface.ts).
+
+### Options
+
+* `endpoint`
+  * sets the model endpoint which is used for building request URLs
+  * default: `constructor.name`
+
+### Example
+
+```js
+import { HalModel, ModelConfig } from 'ngx-hal';
+
+@ModelConfig({
+  endpoint: 'consumer'
+})
+export class User extends HalModel {}
+```
+
+In the case above, fetching a list of users will trigger a request to `mydomain.com/consumer`. In the case the `endpoint` property is not specified in the `ModelConfig` decorator, the request will be made to `mydomain.com/User`.
