@@ -1,1 +1,1 @@
-TODO
+`HasMany` is used for decorating model properties which consist of multiple other models of the same type. It takes one argument, [`HasManyOptions`](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/has-many-options.interface.ts), the type and the default values can be checked [`here`](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/has-many-options.interface.ts).
