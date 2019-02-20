@@ -3,6 +3,7 @@
 * API reference
   * [DatastoreService](DatastoreService)
   * [HalModel](HalModel)
+  * [HalDocument](HalDocument)
 * Decorators
   * [DatastoreConfig](DatastoreConfig)
   * [ModelConfig](ModelConfig)
