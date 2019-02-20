@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Getting started](Getting_Started)
+* [Getting started](Getting_started)
 * API reference
   * [DatastoreService](DatastoreService)
 * Decorators
