@@ -2,5 +2,10 @@
 * [Getting started](Getting-started)
 * API reference
   * [DatastoreService](DatastoreService)
+  * [HalModel](HalModel)
 * Decorators
   * [DatastoreConfig](DatastoreConfig)
+  * [ModelConfig](ModelConfig)
+  * [Attribute](Attribute)
+  * [HasOne](HasOne)
+  * [HasMany](HasMany)

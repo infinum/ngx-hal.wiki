@@ -1,0 +1,68 @@
+`Attribute` is used for decorating direct model properties. It takes one argument, [`AttributeOptions`](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/attribute-options.interface.ts), the type and the default values can be checked [`here`](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/attribute-options.interface.ts).
+
+### Options
+
+* `useClass`: `boolean`
+  * optional
+  * when omitted, the property value from the response will directly be used as a value of decorated model property
+  * when `true`, an instance of property type class will be used as a value of decorated model property. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
+
+### Example
+
+Raw response fetched from the server
+
+`GET /User/1`
+```
+{
+  "id": "1",
+  "name": "John",
+  "additionalInfo": {
+    "height": "170",
+    "weight": "75"
+  }
+},
+...
+```
+
+We have an additional class for `additionalInfo` property:
+
+```js
+class AdditionalUserInfo {
+  constructor(private userData) {}
+
+  get height() {
+    return this.userData.height;
+  }
+}
+```
+
+#### Case 1
+
+```js
+class User extends HalModel {
+  @Attribute()
+  public name: string;
+
+  @Attribute()
+  public additionalInfo: AdditionalUserInfo;
+}
+```
+
+While parsing the user response, under the hood, `user.additionalInfo = rawResponse.additionalInfo` will be performed on the instance of a user model which means that `user.additionalInfo` will be a simple object.
+
+
+#### Case 2
+
+```js
+class User extends HalModel {
+  @Attribute()
+  public name: string;
+
+  @Attribute({
+    useClass: true
+  })
+  public additionalInfo: AdditionalUserInfo;
+}
+```
+
+While parsing the user response, under the hood, `user.additionalInfo = new AdditionalUserInfo(rawResponse.additionalInfo)` will be performed on the instance of a user model which means that `user.additionalInfo` will be an instance of `AdditionalUserInfo` class.
