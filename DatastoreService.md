@@ -18,6 +18,6 @@ public buildUrl(model?: HalModel): string;
 
 ### Additional info
 
-`DatastoreService` can be configured via [`DatastoreConfig`](TBD link to the page) decorator.
+`DatastoreService` can be configured via [`DatastoreConfig`](DatastoreConfig) decorator.
 
 _Note: Be aware that the values set in the `DatastoreService` constructor will be overriden by the values from the decorator if provided there._
