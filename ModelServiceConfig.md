@@ -1,0 +1,1 @@
+A decorator used for configuring a model service. It takes one argument, [`ModelServiceOptions`](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/model-service-options.interface.ts)

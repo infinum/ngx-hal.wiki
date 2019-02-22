@@ -7,11 +7,10 @@ When an instance of `HalDocument` is created, it gets two parameters in the cons
 * `rawResponse`: `HttpResponse<any>`
   * response retrieved from the API
 
-* `modelClass`: `{new(...args): Model }`
+* `modelClass`: `ModelConstructor<T>`
   * model class which will be used for creating models
 
-
-Once instantioated, `HalDocument` parses `rawResponse` and generates models and pagination properties.
+Once instantiated, `HalDocument` parses `rawResponse` and generates models and pagination properties.
 
 ### Properties
 
