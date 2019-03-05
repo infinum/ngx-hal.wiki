@@ -6,6 +6,10 @@ A decorator used for configuring a model. It takes one argument, [`ModelOptions`
   * sets the model endpoint which is used for building request URLs
   * default: `constructor.name`
 
+* `halDocumentClass`: `HalDocumentConstructor<HalModel>`
+  * optional
+  * if set, this class will be used instead of `HalDocument` class
+
 ### Example
 
 ```js

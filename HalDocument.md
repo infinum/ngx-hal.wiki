@@ -1,14 +1,16 @@
 When fetching a list of resources, some other data may be retrieved in the response (ie. pagination information).
 
-_Note: `HalDocument` is opinionated. If behaviours of `HalDocument` are not fully suitable for your case, you can create an additional class which extends `HalDocument` and then use that class instead of pure `HalDocument` class. (TBD this feature still does not exist)_
+_Note: `HalDocument` is opinionated. If behaviours of `HalDocument` are not fully suitable for your case, you can create an additional class which extends `HalDocument` and then use that class instead of pure `HalDocument` class. A custom `HalDocument` class can be set on a model level (see [ModelConfig](ModelConfig)) or on a datastore level (see [DatastoreConfig](DatastoreConfig))._
 
-When an instance of `HalDocument` is created, it gets two parameters in the constructor:
+When an instance of `HalDocument` is created, it gets three parameters in the constructor:
 
 * `rawResponse`: `HttpResponse<any>`
   * response retrieved from the API
 
 * `modelClass`: `ModelConstructor<T>`
   * model class which will be used for creating models
+
+* `datastore`: `DatastoreService`
 
 Once instantiated, `HalDocument` parses `rawResponse` and generates models and pagination properties.
 
@@ -18,4 +20,5 @@ Once instantiated, `HalDocument` parses `rawResponse` and generates models and p
   * instances of `modelClass` class which is passed through the constructor
 
 * `pagination`: `Pagination`
-  * instance of [`Pagination`](Pagination) class, TODO make a way to override Pagination class on DatastoreService level, and on ModelService level
+  * instance of [`Pagination`](Pagination) class
+  * TODO make a way to override Pagination class on DatastoreService level, and on ModelService level

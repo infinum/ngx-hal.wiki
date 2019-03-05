@@ -6,6 +6,8 @@
   * [ModelService](ModelService)
   * [HalDocument](HalDocument)
   * [Pagination](Pagination)
+  * [FetchingRelationships](FetchingRelationships)
+  * [HalStorage](HalStorage)
 * Decorators
   * [DatastoreConfig](DatastoreConfig)
   * [ModelConfig](ModelConfig)

@@ -1,4 +1,4 @@
-Your resource services must extend `ModelService`. `ModelService` gives a communication interface for HTTP requests.
+Your resource services must extend abstract `ModelService` class. `ModelService` gives a communication interface for HTTP requests.
 
 ```js
 constructor(protected datastore: DatastoreService, private modelClass: {new(...args): Model });
@@ -9,10 +9,13 @@ constructor(protected datastore: DatastoreService, private modelClass: {new(...a
 #### findOne
 
 ```js
-findOne(modelId: string, requestOptions: RequestOptions = {}): Observable<Model>;
+findOne(modelId: string, includeRelationships: Array<string> = [], requestOptions: RequestOptions = {}): Observable<Model>
 ```
 
 * `modelId`: `string`
+
+* `includeRelationships`
+  * see [Fetching relationships](FetchingRelationships)
 
 * `requestOptions`: `RequestOptions`
   * optional
@@ -24,11 +27,15 @@ findOne(modelId: string, requestOptions: RequestOptions = {}): Observable<Model>
 find(params: object): Observable<Array<Model>>;
 ```
 ```js
-find(params: object, includeMeta: boolean): Observable<Array<Model>>;
+find(params: object, includeMeta: false): Observable<Array<Model>>;
 ```
 
 ```js
-find(params: object, includeMeta: boolean, requestOptions: RequestOptions): Observable<HalDocument<Model>>;
+find(params: object, includeMeta: true): Observable<HalDocument<Model>>;
+```
+
+```js
+find(params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions): Observable<HalDocument<Model>>;
 ```
 * `params`: `object`
   * optional
