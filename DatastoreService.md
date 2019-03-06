@@ -27,7 +27,7 @@ buildUrl(model?: HalModel): string;
 #### createHalDocument
 
 ```js
-createHalDocument<T extends HalModel>(response: HttpResponse<T>, modelClass: ModelConstructor<T>): HalDocument<T>;
+createHalDocument<T extends HalModel>(rawResource: RawHalResource, modelClass: ModelConstructor<T>): HalDocument<T>;
 ```
 
 * returns an instance of `HalDocument` class or an instance of a class provided as a substitute for `HalDocument` class

@@ -4,8 +4,8 @@ _Note: `HalDocument` is opinionated. If behaviours of `HalDocument` are not full
 
 When an instance of `HalDocument` is created, it gets three parameters in the constructor:
 
-* `rawResponse`: `HttpResponse<any>`
-  * response retrieved from the API
+* `rawResponse`: `RawHalResource`
+  * HAL formatted object fetched from the server
 
 * `modelClass`: `ModelConstructor<T>`
   * model class which will be used for creating models
