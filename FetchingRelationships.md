@@ -4,7 +4,7 @@ When fetching a model via `findOne` method, or when fetching a list of models vi
 
 Valid `includeRelationships` values:
 
-_All the examples from below assume fetching a user with specified relationships._
+_All the examples below assume fetching a user with specified relationships._
 
 * `[]`
 
