@@ -22,3 +22,9 @@ Once instantiated, `HalDocument` parses `rawResponse` and generates models and p
 * `pagination`: `Pagination`
   * instance of [`Pagination`](Pagination) class
   * TODO make a way to override Pagination class on DatastoreService level, and on ModelService level
+
+* `hasEmbeddedItems`: `boolean`
+  * returns `true` if list items were included in the first HTTP request
+
+* `links`: `Array<RawHalLink>`
+  * returns links to the specific list items
