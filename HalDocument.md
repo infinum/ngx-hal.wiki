@@ -26,5 +26,5 @@ Once instantiated, `HalDocument` parses `rawResponse` and generates models and p
 * `hasEmbeddedItems`: `boolean`
   * returns `true` if list items were included in the first HTTP request
 
-* `links`: `Array<RawHalLink>`
+* `itemLinks`: `Array<RawHalLink>`
   * returns links to the specific list items

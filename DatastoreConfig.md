@@ -3,12 +3,15 @@ A decorator used for configuring a datastore service. It takes one argument, [`D
 ### Options
 
 * `network`: `NetworkConfig`
-    * see [NetworkConfig](NetworkConfig)
-    * global network configuration
-    * default values [here](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/network-config.interface.ts)
+  * see [NetworkConfig](NetworkConfig)
+  * global network configuration
+  * default values [here](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/interfaces/network-config.interface.ts)
 
 * `halDocumentClass`
-    * sets a class on a datastore level which will be used instead of default `HalDocument` class (if not provided on a model level)
+  * sets a class on a datastore level which will be used instead of default `HalDocument` class (if not provided on a model level)
+
+* `paginationClass`
+  * if provided, an instance of that class will be created while creating `HalDocument` instance
 
 ### Example
 
