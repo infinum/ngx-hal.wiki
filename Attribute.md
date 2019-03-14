@@ -7,6 +7,15 @@
   * when omitted, the property value from the response will directly be used as a value of decorated model property
   * when `true`, an instance of property type class will be used as a value of decorated model property. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
 
+* `transformResponseValue`: `(rawAttribute: any) => any`
+  * optional
+  * when provided, the raw property value from the response is passed to `transformResponseValue` function and returned value is saved to the model (instead of raw value from the response).
+
+* `transformBeforeSave`: `(rawAttribute: any) => any`
+  * NOT IMPLEMENTED
+  * TODO
+  * when provided, the model property value is passed to the `transformResponseValue` function and returned value used while creating a payload for the request
+
 ### Example
 
 Raw response fetched from the server
