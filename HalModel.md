@@ -16,6 +16,15 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService)
   * returns unique model identificator
   * default: URL to the resource
 
+* `id`: `string`
+  * returns the model ID parsed from `self` link
+
+* `networkConfig`: `NetworkConfig`
+  * returns network config specified on a model level
+
+* `isSaved`: `boolean`
+  * return `true` if model is saved, `else` otherwise
+
 ### Methods
 
 #### getHalDocumentClass
@@ -50,6 +59,24 @@ getEmbeddedResource(resourceName: string): RawHalResource | undefined;
 * returns HAL formatted object which represents a model (or models) under `resourceName` relationship
 * returns `undefined` if such object does not exist in the resource response
 * it searches for the object under `resource[resourceName]` and inside the `embedded` property, ie. `resource._embedded[resourceName]`
+
+### generatePayload
+
+```js
+generatePayload(): object;
+```
+
+* maps model attribute properties to a simple object and returns that object
+
+### save
+
+```js
+save(): Observable<this>;
+```
+
+* calls `save` method on a datastore service which then makes `POST`/`PUT` request for the current model
+* see [`DatastoreService`](DatastoreService)
+
 
 ### Decorators
 

@@ -10,6 +10,10 @@ A decorator used for configuring a model. It takes one argument, [`ModelOptions`
   * optional
   * if set, this class will be used instead of `HalDocument` class
 
+* `network`: `NetworkConfig`
+  * optional
+  * overrides the network config specified on a datastore level [`DatastoreConfig`](DatastoreConfig)
+
 ### Example
 
 ```js
