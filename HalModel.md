@@ -25,6 +25,10 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService)
 * `isSaved`: `boolean`
   * return `true` if model is saved, `else` otherwise
 
+* `selfLink`: `string`
+  * GET: returns URL to the resource
+  * SET: sets `selfLink` property of the model if it is not already set
+
 ### Methods
 
 #### getHalDocumentClass
