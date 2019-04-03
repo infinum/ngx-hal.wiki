@@ -2,11 +2,6 @@
 
 ngx-hal is a data store with a support for handling [HAL formatted](http://stateless.co/hal_specification.html) HTTP requests.
 
-## Features
-
-* GET single resource
-* GET list of resources
-
 ## Installation
 
 ```bash
@@ -40,7 +35,7 @@ And then a few methods are available on an instance of `UserService`:
 #### Fetching a user
 
 ```js
-this.userService.find('1').subscribe((user: User) => {
+this.userService.findOne('1').subscribe((user: User) => {
   console.log('Fetched user', user);
 });
 ```
@@ -64,10 +59,7 @@ this.userService.find({}, true).subscribe((halDocument: HalDocument<User>) => {
 
 ## API reference
 
-* [DatastoreService](https://github.com/infinum/ngx-hal/wiki/DatastoreService)
-* [HalModel](https://github.com/infinum/ngx-hal/wiki/HalModel)
-* [ModelService](https://github.com/infinum/ngx-hal/wiki/ModelService)
-* [HalDocument](https://github.com/infinum/ngx-hal/wiki/HalDocument)
+  * see [wiki](https://github.com/infinum/ngx-hal/wiki)
 
 ## Build
 
