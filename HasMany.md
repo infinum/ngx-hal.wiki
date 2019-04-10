@@ -6,6 +6,10 @@
   * mandatory
   * a class which is used for creation of new elements
 
+* `includeInPayload`: `boolean`
+  * optional
+  * if true, relationship link will be sent in `POST`/`PUT` requests
+
 ### Example
 
 ```js

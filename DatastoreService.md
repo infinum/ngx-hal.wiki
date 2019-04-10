@@ -97,6 +97,43 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
   * optional
   * additional request options
 
+#### request
+
+* makes custom HTTP request
+
+```js
+request<T extends HalModel>(method: string, url: string, requestOptions: RequestOptions, modelClass: ModelConstructor<T>, singleResource: false): Observable<HalDocument<T>>;
+```
+
+```js
+request<T extends HalModel>(method: string, url: string, requestOptions: RequestOptions, modelClass: ModelConstructor<T>, singleResource: true): Observable<T>;
+```
+
+```js
+request<T extends HalModel>(method: string, url: string, requestOptions: RequestOptions, modelClass: ModelConstructor<T>, singleResource: boolean, includeNetworkConfig: boolean = true): Observable<HalDocument<T> | T>;
+```
+
+* `method`: `string`
+  * HTTP method, supported values: `GET`
+
+* `url`: `string`
+  * request URL
+    * if `includeNetworkConfig` is false, request will be made to `{URL}`
+    * (default) if `includeNetworkConfig` is true, request will be made to `networkConfig.host/networkConfig.endpoint/{URL}`
+
+* `requestOptions`: `RequestOptions`
+  * additional request options
+
+* `modelClass`
+  * class of a model which will be fetched
+
+* `singleResource`: `boolean`
+  * set to true if single resource is expected in the response, false otherwise
+  * when true, `HalDocument<T>` will be returned, `T` otherwise
+
+* `includeNetworkConfig`: `boolean`
+  * see `url` parameter
+
 #### save
 
 ```js
