@@ -43,7 +43,8 @@ findOne<T extends HalModel>(
   modelClass: ModelConstructor<T>,
   modelId: string,
   includeRelationships: Array<string> = [],
-  requestOptions: RequestOptions = {}
+  requestOptions: RequestOptions = {},
+  customUrl?: string
 ): Observable<T> {
 ```
 
@@ -56,6 +57,10 @@ findOne<T extends HalModel>(
 * `requestOptions`: `RequestOptions`
   * optional
   * additional request options
+
+* `customUrl`: `string`
+  * optional
+  * if provided, `customUrl` will be used when making an HTTP call
 
 #### find
 
@@ -76,7 +81,7 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 ```
 
 ```js
-find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions ): Observable<HalDocument<T> | Array<T>>;
+find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, customUrl?: string): Observable<HalDocument<T> | Array<T>>;
 ```
 * `modelClass`
   * class of the models which are being fetched
@@ -96,6 +101,11 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 * `requestOptions`: `RequestOptions`
   * optional
   * additional request options
+
+* `customUrl`: `string`
+  * optional
+  * if provided, `customUrl` will be used when making an HTTP call
+
 
 #### request
 
