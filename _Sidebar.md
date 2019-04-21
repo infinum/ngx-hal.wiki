@@ -14,3 +14,5 @@
   * [Attribute](Attribute)
   * [HasOne](HasOne)
   * [HasMany](HasMany)
+* Guides
+  * [Configuring an array attribute](ArrayAttributeGuide)

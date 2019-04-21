@@ -2,10 +2,11 @@
 
 ### Options
 
-* `useClass`: `boolean`
+* `useClass`: `boolean` | `class`
   * optional
   * when omitted, the property value from the response will directly be used as a value of decorated model property
   * when `true`, an instance of property type class will be used as a value of decorated model property. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
+  * when `truthy`, the value of `useClass` property will be used as a class for instantiating the property value. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
 
 * `transformResponseValue`: `(rawAttribute: any) => any`
   * optional
@@ -75,3 +76,25 @@ class User extends HalModel {
 ```
 
 While parsing the user response, under the hood, `user.additionalInfo = new AdditionalUserInfo(rawResponse.additionalInfo)` will be performed on the instance of a user model which means that `user.additionalInfo` will be an instance of `AdditionalUserInfo` class.
+
+#### Case 3
+
+```js
+class SomeInfo {
+
+}
+```
+
+```js
+class User extends HalModel {
+  @Attribute()
+  public name: string;
+
+  @Attribute({
+    useClass: SomeInfo
+  })
+  public additionalInfo: AdditionalUserInfo;
+}
+```
+
+While parsing the user response, under the hood, `user.additionalInfo = new SomeInfo(rawResponse.additionalInfo)` will be performed on the instance of a user model which means that `user.additionalInfo` will be an instance of `SomeInfo` class.
