@@ -1,1 +1,2 @@
-# TODO
+# Array attribute configuration guide
+

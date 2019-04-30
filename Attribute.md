@@ -13,9 +13,7 @@
   * when provided, the raw property value from the response is passed to `transformResponseValue` function and returned value is saved to the model (instead of raw value from the response).
 
 * `transformBeforeSave`: `(rawAttribute: any) => any`
-  * NOT IMPLEMENTED
-  * TODO
-  * when provided, the model property value is passed to the `transformResponseValue` function and returned value used while creating a payload for the request
+  * when provided, the model property value is passed to the `transformResponseValue` function and returned value is used while creating a payload for the request
 
 ### Example
 
