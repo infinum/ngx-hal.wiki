@@ -4,7 +4,7 @@ A decorator used for configuring a model. It takes one argument, [`ModelOptions`
 
 * `endpoint`
   * sets the model endpoint which is used for building request URLs
-  * default: `constructor.name`
+  * either this property has to be set or the `endpoint` getter on a model has to be implemented
 
 * `halDocumentClass`: `HalDocumentConstructor<HalModel>`
   * optional
