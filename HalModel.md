@@ -9,8 +9,9 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService)
 * `endpoint`: `string`
   * used for build resource URLs
   * readonly
-  * default: `constructor.name`
   * can be set via [`ModelConfig`](ModelConfig) decorator
+  * default value: the value of `endpoint` property from the model decorator
+  * NOTE: either this getter has to be implemented or `endpoint` must be specified in the model constructor
 
 * `uniqueModelIdentificator`: `string`
   * returns unique model identificator
