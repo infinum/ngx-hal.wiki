@@ -2,6 +2,9 @@ A decorator used for configuring a model. It takes one argument, [`ModelOptions`
 
 ### Options
 
+* `type`: `string`
+  * unique name of the model class
+
 * `endpoint`
   * sets the model endpoint which is used for building request URLs
   * either this property has to be set or the `endpoint` getter on a model has to be implemented
@@ -20,6 +23,7 @@ A decorator used for configuring a model. It takes one argument, [`ModelOptions`
 import { HalModel, ModelConfig } from 'ngx-hal';
 
 @ModelConfig({
+  type: 'User',
   endpoint: 'consumer'
 })
 export class User extends HalModel {}

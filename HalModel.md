@@ -13,6 +13,9 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService)
   * default value: the value of `endpoint` property from the model decorator
   * NOTE: either this getter has to be implemented or `endpoint` must be specified in the model constructor
 
+* `type`: `string`
+  * return unique name of the model class specified in the model decorator
+
 * `uniqueModelIdentificator`: `string`
   * returns unique model identificator
   * default: URL to the resource
