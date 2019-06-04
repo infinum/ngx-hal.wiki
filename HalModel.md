@@ -82,6 +82,15 @@ generatePayload(): object;
 save(): Observable<this>;
 ```
 
+* calls `delete` method on a datastore service
+* see [`DatastoreService`](DatastoreService)
+
+### delete
+
+```js
+delete(): Observable<>;
+```
+
 * calls `save` method on a datastore service which then makes `POST`/`PUT` request for the current model
 * see [`DatastoreService`](DatastoreService)
 

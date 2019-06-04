@@ -157,6 +157,15 @@ public save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, reque
 * if newly created resource is not passed in the response of `POST` request then the existing model is returned
   * if `Location` header is set then the model URL is updated (it affects the following model properties: `selfLink`, `uniqueModelIdentificator`, `id`, `isSaved`)
 
+#### delete
+
+```js
+public delete<T extends HalModel>(model: T, requestOptions?: RequestOptions): Observable<void>;
+```
+
+* makes `DELETE` request
+* `request options` (ones passed as an argument and the global ones) are passed in the request
+* the model is removed from the local storage
 
 ### Additional info
 
