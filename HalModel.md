@@ -1,7 +1,7 @@
 `HalModel` is an abstract class which enriches your models with the HAL functionalies.
 
 ```js
-constructor(resource: RawHalResource = {}, private datastore: DatastoreService)
+constructor(resource: RawHalResource = {}, private datastore: DatastoreService, public rawResponse?: HttpResponse<any>)
 ```
 
 ### Properties
@@ -94,6 +94,13 @@ delete(): Observable<>;
 * calls `save` method on a datastore service which then makes `POST`/`PUT` request for the current model
 * see [`DatastoreService`](DatastoreService)
 
+### generateHeaders
+
+```js
+generateHeaders(): object;
+```
+
+* maps model header attribute properties to a simple object and returns that object
 
 ### Decorators
 

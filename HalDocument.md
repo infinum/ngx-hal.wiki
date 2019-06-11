@@ -2,10 +2,13 @@ When fetching a list of resources, some other data may be retrieved in the respo
 
 _Note: `HalDocument` is opinionated. If behaviours of `HalDocument` are not fully suitable for your case, you can create an additional class which extends `HalDocument` and then use that class instead of pure `HalDocument` class. A custom `HalDocument` class can be set on a model level (see [ModelConfig](ModelConfig)) or on a datastore level (see [DatastoreConfig](DatastoreConfig))._
 
-When an instance of `HalDocument` is created, it gets three parameters in the constructor:
+When an instance of `HalDocument` is created, it gets a few parameters in the constructor:
 
-* `rawResponse`: `RawHalResource`
+* `rawResource`: `RawHalResource`
   * HAL formatted object fetched from the server
+
+* `rawResponse`: `HttpResponse<any>`
+  * raw HTTP response fetched from the server
 
 * `modelClass`: `ModelConstructor<T>`
   * model class which will be used for creating models
