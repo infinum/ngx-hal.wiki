@@ -15,6 +15,10 @@
 * `transformBeforeSave`: `(rawAttribute: any) => any`
   * when provided, the model property value is passed to the `transformResponseValue` function and returned value is used while creating a payload for the request
 
+* `externalName`: `string`
+  * if your model property name and the property name fetched from the server are different, you can specify the external property name setting this property
+  * this name will be used when parsing a response from server and also when generating a payload for sending it to the server
+
 ### Example
 
 Raw response fetched from the server
