@@ -19,6 +19,11 @@
   * if your model property name and the property name fetched from the server are different, you can specify the external property name setting this property
   * this name will be used when parsing a response from server and also when generating a payload for sending it to the server
 
+* `excludeFromPayload`: `boolean`
+  * optional
+  * default: `false`
+  * if `true`, the property won't be included in the payload of PUT/POST requests
+
 ### Example
 
 Raw response fetched from the server
