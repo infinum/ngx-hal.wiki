@@ -109,7 +109,10 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 
 #### request
 
-* makes custom HTTP request
+* makes a custom HTTP request
+* GET method
+  * it expects the response to be a valid HAL document
+  * it creates a proper HAL model extracted from the response and saves it in the local store
 
 ```js
 request<T extends HalModel>(method: string, url: string, requestOptions: RequestOptions, modelClass: ModelConstructor<T>, singleResource: false): Observable<HalDocument<T>>;
