@@ -171,6 +171,17 @@ public delete<T extends HalModel>(model: T, requestOptions?: RequestOptions): Ob
 * `request options` (ones passed as an argument and the global ones) are passed in the request
 * the model is removed from the local storage
 
+#### fetchModelRelationships
+
+```js
+fetchModelRelationships<T extends HalModel>(model: T, relationshipNames: string | Array<string>): Observable<T>;
+```
+
+* fetches one or more relationships of passed `model`
+* returns the original model which is passed through arguments
+* the original model is fetched from the local store (HTTP call won't be made)
+
+
 ### Additional info
 
 `DatastoreService` can be configured via [`DatastoreConfig`](DatastoreConfig) decorator.
