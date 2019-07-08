@@ -19,6 +19,7 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService, 
 * `uniqueModelIdentificator`: `string`
   * returns unique model identificator
   * default: URL to the resource
+  * [Guide: Overriding unique model identificator](UniqueModelIdentificatorOverriding)
 
 * `id`: `string`
   * returns the model ID parsed from `self` link

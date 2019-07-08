@@ -17,3 +17,4 @@
 * Guides
   * Model configuration
     * [Configuring an array attribute](ArrayAttributeGuide)
+    * [Overriding unique model identificator](UniqueModelIdentificatorOverriding)
