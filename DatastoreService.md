@@ -12,7 +12,7 @@ constructor(public http: HttpClient) { }
   * can be set via [`DatastoreConfig`](DatastoreConfig) decorator or by setting `networkConfig` direcly on `DatastoreService`
 
 * `storage`: `HalStorage`
-
+  * local storage where models are saved
   * see [HalStorage](HalStorage)
 
 
