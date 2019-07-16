@@ -9,3 +9,26 @@
 * `externalName`: `string`
   * if your model property name and the property name fetched from the server are different, you can specify the external property name setting this property
   * this name will be used when parsing a response from server and also when generating a payload for sending it to the server
+
+* `propertyClass`
+  * optional
+  * default: the type of the model property
+  * when creating a relationship model, value of this property will be used for creating relationship class instances
+
+### Example
+
+```js
+import { HalModel, ModelConfig } from 'ngx-hal';
+
+export class User extends HalModel {
+  @HasOne()
+  car: Car;
+
+  @HasOne({
+    propertyClass: CustomAddress
+  })
+  address: Address;
+}
+```
+
+In the example above, `car` property will contain an instance of `Car` class. `address` property will contain an instance of `CustomAddress` class.
