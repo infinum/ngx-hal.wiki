@@ -150,7 +150,7 @@ request<T extends HalModel>(method: string, url: string, requestOptions: Request
 #### save
 
 ```js
-public save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptions?: RequestOptions): Observable<T>;
+public save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<T>;
 ```
 
 * makes `PUT` request if model is already saved, `POST` request otherwise
@@ -160,6 +160,10 @@ public save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, reque
 * if newly created resource is passed in the response of `POST` request then a new model is returned
 * if newly created resource is not passed in the response of `POST` request then the existing model is returned
   * if `Location` header is set then the model URL is updated (it affects the following model properties: `selfLink`, `uniqueModelIdentificator`, `id`, `isSaved`)
+* `buildUrlFunction`
+  * function used for generating the final request URL
+  * optional
+  * default: `model.endpoint`
 
 #### delete
 

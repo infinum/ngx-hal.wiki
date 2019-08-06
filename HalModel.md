@@ -91,10 +91,10 @@ generatePayload(): object;
 ### save
 
 ```js
-save(): Observable<this>;
+save(requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<this>;
 ```
 
-* calls `delete` method on a datastore service
+* calls `save` method on a datastore service
 * see [`DatastoreService`](DatastoreService)
 
 ### delete
