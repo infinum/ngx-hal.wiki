@@ -1,6 +1,6 @@
 When fetching a model via `findOne` method, or when fetching a list of models via `find` method, `includeRelationships` parameter can be passed.
 
-`includeRelationships` is an array of strings which represent model relationship names or relationship names of nested models.
+`includeRelationships` is an array of strings which represents the model relationship names or the relationship names of nested models.
 
 Valid `includeRelationships` values:
 
