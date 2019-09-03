@@ -44,7 +44,8 @@ findOne<T extends HalModel>(
   modelId: string,
   includeRelationships: Array<string> = [],
   requestOptions: RequestOptions = {},
-  customUrl?: string
+  customUrl?: string,
+  subsequentRequestsOptions: RequestOptions
 ): Observable<T> {
 ```
 
@@ -57,10 +58,15 @@ findOne<T extends HalModel>(
 * `requestOptions`: `RequestOptions`
   * optional
   * additional request options
+  * those options will be used only for the main request, custom options for relationship calls can be set via `subsequentRequestsOptions`
 
 * `customUrl`: `string`
   * optional
   * if provided, `customUrl` will be used when making an HTTP call
+
+* `subsequentRequestsOptions`: `RequestOptions`
+  * optional
+  * additional options for relationship calls
 
 #### find
 
@@ -83,6 +89,10 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 ```js
 find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, customUrl?: string): Observable<HalDocument<T> | Array<T>>;
 ```
+
+```js
+find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, customUrl?: string, subsequentRequestsOptions: RequestOptions): Observable<HalDocument<T> | Array<T>>;
+```
 * `modelClass`
   * class of the models which are being fetched
 
@@ -101,10 +111,15 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 * `requestOptions`: `RequestOptions`
   * optional
   * additional request options
+  * those options will be used only for the main request, custom options for relationship calls can be set via `subsequentRequestsOptions`
 
 * `customUrl`: `string`
   * optional
   * if provided, `customUrl` will be used when making an HTTP call
+
+* `subsequentRequestsOptions`: `RequestOptions`
+  * optional
+  * additional options for relationship calls
 
 
 #### request
