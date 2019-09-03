@@ -62,6 +62,16 @@ fetchRelationships(relationshipNames: string | Array<string>): Observable<this>;
 * returns the original model
 * the original model is fetched from the local store
 
+#### getRelationship
+
+```js
+getRelationship<T extends HalModel>(relationshipName: string): T | HalDocument<T>;
+```
+
+* it returns a HAL model (for has-one relationships) or a HAL document (for has-many relationships)
+* it does NOT make an API call
+* if the resource is not in the local store, undefined will be returned
+
 #### getPropertyData
 
 ```js
