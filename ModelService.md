@@ -9,7 +9,7 @@ constructor(protected datastore: DatastoreService, private modelClass: {new(...a
 #### findOne
 
 ```js
-findOne(modelId: string, includeRelationships: Array<string> = [], requestOptions: RequestOptions = {}): Observable<Model>
+findOne(modelId: string, includeRelationships: Array<string> = [], requestOptions: RequestOptions = {}, subsequentRequestsOptions: RequestOptions): Observable<Model>
 ```
 
 * `modelId`: `string`
@@ -20,6 +20,11 @@ findOne(modelId: string, includeRelationships: Array<string> = [], requestOption
 * `requestOptions`: `RequestOptions`
   * optional
   * additional request options
+  * those options will be used only for the main request, custom options for relationship calls can be set via `subsequentRequestsOptions`
+
+* `subsequentRequestsOptions`: `RequestOptions`
+  * optional
+  * additional options for relationship calls
 
 #### find
 
@@ -35,8 +40,9 @@ find(params: object, includeMeta: true): Observable<HalDocument<Model>>;
 ```
 
 ```js
-find(params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions): Observable<HalDocument<Model>>;
+find(params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, subsequentRequestsOptions: RequestOptions): Observable<HalDocument<Model>>;
 ```
+
 * `params`: `object`
   * optional
   * parameters which will be send in the reqest
@@ -49,6 +55,11 @@ find(params: object, includeMeta: boolean, includeRelationships: Array<string>, 
 * `requestOptions`: `RequestOptions`
   * optional
   * additional request options
+  * those options will be used only for the main request, custom options for relationship calls can be set via `subsequentRequestsOptions`
+
+* `subsequentRequestsOptions`: `RequestOptions`
+  * optional
+  * additional options for relationship calls
 
 #### createNewModel
 
