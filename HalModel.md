@@ -36,6 +36,48 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService, 
 
 ### Methods
 
+### save
+
+```js
+save(requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<this>;
+```
+
+* calls `save` method on a datastore service
+* see [`DatastoreService`](DatastoreService)
+
+### update
+
+```js
+update(requestOptions?: RequestOptions, options: UpdateOptions<this> = {}): Observable<this>
+```
+* calls `update` method on a datastore service
+* makes a PATCH request with changed properties only
+* NOTE: it works with Attribute model properties only (omits hasOne and hasMany relationships) (TODO: implement handling hasOne and hasMany relationships)
+* options
+  * `specificFields`: Array<string>
+    * optional
+    * if provided, only the listed fields are taken in consideration while generating a payload (if they are changed)
+  * `buildUrlFunction`
+    * function used for generating the final request URL
+    * optional
+    * default: `model.endpoint`
+
+### delete
+
+```js
+delete(): Observable<>;
+```
+
+* calls `delete` method on a datastore service which then makes `DELETE` request for the current model
+* see [`DatastoreService`](DatastoreService)
+* `options`
+  * `specificFields`: `Array<string>`
+    * optional
+    * if provided, only the listed fields will occur in a payload
+  * `changedPropertiesOnly`: `boolean`
+    * if true, only changed properties will occur in a payload
+    * `options.specificFields` and `options.changedPropertiesOnly` can be combined to retrieve only specified properties which are changed
+
 #### getHalDocumentClass
 ```js
 getHalDocumentClass<T extends this>(): HalDocumentConstructor<T>;
@@ -93,28 +135,10 @@ getEmbeddedResource(resourceName: string): RawHalResource | undefined;
 ### generatePayload
 
 ```js
-generatePayload(): object;
+generatePayload(options: GeneratePayloadOptions): object;
 ```
 
 * maps model attribute properties to a simple object and returns that object
-
-### save
-
-```js
-save(requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<this>;
-```
-
-* calls `save` method on a datastore service
-* see [`DatastoreService`](DatastoreService)
-
-### delete
-
-```js
-delete(): Observable<>;
-```
-
-* calls `delete` method on a datastore service which then makes `DELETE` request for the current model
-* see [`DatastoreService`](DatastoreService)
 
 ### generateHeaders
 
