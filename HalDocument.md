@@ -37,8 +37,17 @@ Once instantiated, `HalDocument` parses `rawResponse` and generates models and p
 #### getPage
 
 ```js
-getPage<T extends HalModel>(pageNumber: number, requestOptions?: RequestOptions): Observable<HalDocument<T>>;
+getPage<T extends HalModel>(pageNumber: number, includeRelationships?: Array<string>, requestOptions?: RequestOptions, subsequentRequestsOptions: RequestOptions): Observable<HalDocument<T>>;
 ```
 
-* it fetches the specific page by making a GET call to `/ResourceName` with `page` query parameter
+* it fetches the specific page by making a GET call to `/ResourceName` with `page` query parameter (it calls `find` method on Datastore service)
 * it doesn't change the value of `halDocument.models` (which returns the first page)
+
+* `requestOptions`: `RequestOptions`
+  * optional
+  * additional request options
+  * those options will be used only for the main request, custom options for relationship calls can be set via `subsequentRequestsOptions`
+
+* `subsequentRequestsOptions`: `RequestOptions`
+  * optional
+  * additional options for relationship calls
