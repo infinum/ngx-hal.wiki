@@ -165,7 +165,7 @@ request<T extends HalModel>(method: string, url: string, requestOptions: Request
 #### save
 
 ```js
-public save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<T>;
+save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<T>;
 ```
 
 * makes `PUT` request if model is already saved, `POST` request otherwise
@@ -183,7 +183,7 @@ public save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, reque
 #### update
 
 ```js
-public save<T extends HalModel>(model: T, specificFields?: Array<string>, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<T>;
+update<T extends HalModel>(model: T, specificFields?: Array<string>, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<T>;
 ```
 
 * make a `PATCH` request which changed properties only
@@ -196,7 +196,7 @@ public save<T extends HalModel>(model: T, specificFields?: Array<string>, reques
 #### delete
 
 ```js
-public delete<T extends HalModel>(model: T, requestOptions?: RequestOptions): Observable<void>;
+delete<T extends HalModel>(model: T, requestOptions?: RequestOptions): Observable<void>;
 ```
 
 * makes `DELETE` request
