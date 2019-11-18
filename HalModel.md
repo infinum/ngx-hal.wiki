@@ -34,6 +34,9 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService, 
   * GET: returns URL to the resource
   * SET: sets `selfLink` property of the model if it is not already set
 
+* `links`: `RawHalLinks`
+  * returns an object with the links to related resources
+
 ### Methods
 
 ### save

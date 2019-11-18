@@ -32,6 +32,9 @@ Once instantiated, `HalDocument` parses `rawResponse` and generates models and p
 * `itemLinks`: `Array<RawHalLink>`
   * returns links to the specific list items
 
+* `selfLink`: `string`
+  * GET: returns URL to the resource
+
 ### Methods
 
 #### getPage
