@@ -20,3 +20,4 @@
     * [Overriding unique model identificator](UniqueModelIdentificatorOverriding)
   * [Caching Strategies](CachingStrategies)
     * [Etag based caching](EtagBasedCaching)
+  * [Query params encoding](QueryParamsEncoding)

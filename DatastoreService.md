@@ -15,6 +15,8 @@ constructor(public http: HttpClient) { }
   * local storage where models are saved
   * see [HalStorage](HalStorage)
 
+* `httpParamsOptions`
+  * see [Query params encoding](QueryParamsEncoding)
 
 ### Methods
 
