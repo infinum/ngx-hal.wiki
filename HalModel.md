@@ -68,18 +68,11 @@ update(requestOptions?: RequestOptions, options: UpdateOptions<this> = {}): Obse
 ### delete
 
 ```js
-delete(): Observable<>;
+delete(requestOptions?: RequestOptions, customUrl?: string): Observable<void>;
 ```
 
 * calls `delete` method on a datastore service which then makes `DELETE` request for the current model
 * see [`DatastoreService`](DatastoreService)
-* `options`
-  * `specificFields`: `Array<string>`
-    * optional
-    * if provided, only the listed fields will occur in a payload
-  * `changedPropertiesOnly`: `boolean`
-    * if true, only changed properties will occur in a payload
-    * `options.specificFields` and `options.changedPropertiesOnly` can be combined to retrieve only specified properties which are changed
 
 #### getHalDocumentClass
 ```js
