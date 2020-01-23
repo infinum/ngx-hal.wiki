@@ -64,6 +64,9 @@ update(requestOptions?: RequestOptions, options: UpdateOptions<this> = {}): Obse
     * function used for generating the final request URL
     * optional
     * default: `model.endpoint`
+  * `transformPayloadBeforeSave`
+    * optional
+    * the function gets a generated payload as an argument and the value returned from the function will be the payload which will be sent in the request
 
 ### delete
 

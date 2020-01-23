@@ -185,15 +185,21 @@ save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptio
 #### update
 
 ```js
-update<T extends HalModel>(model: T, specificFields?: Array<string>, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<T>;
+update<T extends HalModel>(model: T, requestOptions?: RequestOptions, options: UpdateOptions = {}): Observable<T>;
 ```
 
 * make a `PATCH` request which changed properties only
-* if `specificFields` is provided, only those specified fields will be taken in consideration while generating a payload
-* `buildUrlFunction`
-  * function used for generating the final request URL
-  * optional
-  * default: `model.endpoint`
+* options
+  * `specificFields`: Array<string>
+    * optional
+    * if provided, only the listed fields are taken in consideration while generating a payload (if they are changed)
+  * `buildUrlFunction`
+    * function used for generating the final request URL
+    * optional
+    * default: `model.endpoint`
+  * `transformPayloadBeforeSave`
+    * optional
+    * the function gets a generated payload as an argument and the value returned from the function will be the payload which will be sent in the request
 
 #### delete
 
