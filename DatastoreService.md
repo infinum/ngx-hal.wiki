@@ -198,14 +198,15 @@ update<T extends HalModel>(model: T, specificFields?: Array<string>, requestOpti
 #### delete
 
 ```js
-delete<T extends HalModel>(model: T, requestOptions?: RequestOptions, customUrl?: string): Observable<void>;
+delete<T extends HalModel>(model: T, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<void>;
 ```
 
 * makes `DELETE` request
 * `request options` (ones passed as an argument and the global ones) are passed in the request
-* `customUrl`: `string`
+* `buildUrlFunction`
+  * function used for generating the final request URL
   * optional
-  * if provided, `customUrl` will be used when making an HTTP call
+  * default: `model.defaultUrlBuildFunction`
 * the model is removed from the local storage
 
 #### fetchModelRelationships

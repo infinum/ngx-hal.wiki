@@ -68,7 +68,7 @@ update(requestOptions?: RequestOptions, options: UpdateOptions<this> = {}): Obse
 ### delete
 
 ```js
-delete(requestOptions?: RequestOptions, customUrl?: string): Observable<void>;
+delete(requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<void>;
 ```
 
 * calls `delete` method on a datastore service which then makes `DELETE` request for the current model
