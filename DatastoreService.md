@@ -167,7 +167,7 @@ request<T extends HalModel>(method: string, url: string, requestOptions: Request
 #### save
 
 ```js
-save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<T>;
+save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptions?: RequestOptions, options: CustomOptions = {}): Observable<T>;
 ```
 
 * makes `PUT` request if model is already saved, `POST` request otherwise
@@ -177,15 +177,22 @@ save<T extends HalModel>(model: T, modelClass: ModelConstructor<T>, requestOptio
 * if newly created resource is passed in the response of `POST` request then a new model is returned
 * if newly created resource is not passed in the response of `POST` request then the existing model is returned
   * if `Location` header is set then the model URL is updated (it affects the following model properties: `selfLink`, `uniqueModelIdentificator`, `id`, `isSaved`)
-* `buildUrlFunction`
-  * function used for generating the final request URL
-  * optional
-  * default: `model.endpoint`
+* options
+  * `specificFields`: Array<string>
+    * optional
+    * if provided, only the listed fields are taken in consideration while generating a payload (if they are changed)
+  * `buildUrlFunction`
+    * function used for generating the final request URL
+    * optional
+    * default: `model.endpoint`
+  * `transformPayloadBeforeSave`
+    * optional
+    * the function gets a generated payload as an argument and the value returned from the function will be the payload which will be sent in the request
 
 #### update
 
 ```js
-update<T extends HalModel>(model: T, requestOptions?: RequestOptions, options: UpdateOptions = {}): Observable<T>;
+update<T extends HalModel>(model: T, requestOptions?: RequestOptions, options: CustomOptions = {}): Observable<T>;
 ```
 
 * make a `PATCH` request which changed properties only
@@ -204,15 +211,16 @@ update<T extends HalModel>(model: T, requestOptions?: RequestOptions, options: U
 #### delete
 
 ```js
-delete<T extends HalModel>(model: T, requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<void>;
+delete<T extends HalModel>(model: T, requestOptions?: RequestOptions, options?: CustomOptions: Observable<void>;
 ```
 
 * makes `DELETE` request
 * `request options` (ones passed as an argument and the global ones) are passed in the request
-* `buildUrlFunction`
-  * function used for generating the final request URL
-  * optional
-  * default: `model.defaultUrlBuildFunction`
+* `options`
+  * `buildUrlFunction`
+    * function used for generating the final request URL
+    * optional
+    * default: `model.defaultUrlBuildFunction`
 * the model is removed from the local storage
 
 #### fetchModelRelationships

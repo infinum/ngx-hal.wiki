@@ -42,7 +42,7 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService, 
 ### save
 
 ```js
-save(requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<this>;
+save(requestOptions?: RequestOptions, options: CustomOptions = {}): Observable<this>;
 ```
 
 * calls `save` method on a datastore service
@@ -51,7 +51,7 @@ save(requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromMo
 ### update
 
 ```js
-update(requestOptions?: RequestOptions, options: UpdateOptions<this> = {}): Observable<this>
+update(requestOptions?: RequestOptions, options: CustomOptions<this> = {}): Observable<this>
 ```
 * calls `update` method on a datastore service
 * makes a PATCH request with changed properties only
@@ -71,7 +71,7 @@ update(requestOptions?: RequestOptions, options: UpdateOptions<this> = {}): Obse
 ### delete
 
 ```js
-delete(requestOptions?: RequestOptions, buildUrlFunction?: (model: this, urlFromModel: string) => string): Observable<void>;
+delete(requestOptions?: RequestOptions, options: CustomOptions): Observable<void>;
 ```
 
 * calls `delete` method on a datastore service which then makes `DELETE` request for the current model
