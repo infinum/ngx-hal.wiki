@@ -95,13 +95,16 @@ getRelationshipUrl(relationshipName: string): string;
 #### fetchRelationships
 
 ```js
-fetchRelationships(relationshipNames: string | Array<string>): Observable<this>;
+fetchRelationships(relationshipNames: string | Array<string>, requestOptions?: RequestOptions): Observable<this>;
 ```
 
 * it uses `fetchModelRelationships` in the background, check docs [there](DatastoreService)
 * fetches one or more model relationships
 * returns the original model
 * the original model is fetched from the local store
+* `requestOptions`
+    * optional
+    * options which will be passed to all requests
 
 #### getRelationship
 
