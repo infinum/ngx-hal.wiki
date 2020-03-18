@@ -226,12 +226,15 @@ delete<T extends HalModel>(model: T, requestOptions?: RequestOptions, options?: 
 #### fetchModelRelationships
 
 ```js
-fetchModelRelationships<T extends HalModel>(model: T, relationshipNames: string | Array<string>): Observable<T>;
+fetchModelRelationships<T extends HalModel>(model: T, relationshipNames: string | Array<string>, requestOptions: RequestOptions?): Observable<T>;
 ```
 
 * fetches one or more relationships of passed `model`
 * returns the original model which is passed through arguments
 * the original model is fetched from the local store (HTTP call won't be made)
+* `requestOptions`
+    * optional
+    * options which will be passed to all requests
 
 
 ### Additional info
