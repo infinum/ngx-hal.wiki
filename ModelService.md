@@ -40,7 +40,7 @@ find(params: object, includeMeta: true): Observable<HalDocument<Model>>;
 ```
 
 ```js
-find(params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, subsequentRequestsOptions: RequestOptions): Observable<HalDocument<Model>>;
+find(params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, subsequentRequestsOptions?: RequestOptions, customUrl?: string, storePartialModels?: string): Observable<HalDocument<Model>>;
 ```
 
 * `params`: `object`
@@ -60,6 +60,12 @@ find(params: object, includeMeta: boolean, includeRelationships: Array<string>, 
 * `subsequentRequestsOptions`: `RequestOptions`
   * optional
   * additional options for relationship calls
+
+* `storePartialModels`: `boolean`
+  * optional
+  * default value: `false`
+  * forces storing fetched models to the local store
+  * see [find in DatastoreService](DatastoreService)
 
 #### createNewModel
 

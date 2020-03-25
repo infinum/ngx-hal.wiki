@@ -1,6 +1,16 @@
-When fetching a model via `findOne` method, or when fetching a list of models via `find` method, fetched models will be automatically saved in memory.
+When fetching a model via `findOne` method, fetched models will be automatically saved in memory.
 
-The storage is used only when getting a relationship of a model.
+When fetching a list of models via `find` method, fetched models will be automatically saved in memory only:
+* if model with the same unique identifier** does not exist** in the store
+* or, if `savePartialModel` is set to `true`
+
+The reason behind this decision:
+> Embedded Resources may be a full, partial, or inconsistent version of the representation served from the target URI.
+>
+> <cite>[HAL specification](https://tools.ietf.org/html/draft-kelly-json-hal-08#section-4.1.2)<cite>
+
+
+The storage is used to find a relationship of a model.
 
 ### Example
 
