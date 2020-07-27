@@ -95,7 +95,7 @@ getRelationshipUrl(relationshipName: string): string;
 #### fetchRelationships
 
 ```js
-fetchRelationships(relationshipNames: string | Array<string>): Observable<this>;
+fetchRelationships(relationships: string | RelationshipRequestDescriptor | Array<string | RelationshipRequestDescriptor>): Observable<this>;
 ```
 
 * it uses `fetchModelRelationships` in the background, check docs [there](DatastoreService)

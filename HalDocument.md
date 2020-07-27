@@ -53,4 +53,5 @@ getPage<T extends HalModel>(pageNumber: number, includeRelationships?: Array<str
 
 * `subsequentRequestsOptions`: `RequestOptions`
   * optional
-  * additional options for relationship calls
+  * when specified, the specified request options will be used for the relationship calls which do not have request options specified through `includeRelationships` parameter
+  * if the specific relationship has request options specified in `includeRelationships`, `subsequentRequestsOptions` will be ignored for that API call

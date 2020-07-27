@@ -44,7 +44,7 @@ createHalDocument<T extends HalModel>(rawResource: RawHalResource, modelClass: M
 findOne<T extends HalModel>(
   modelClass: ModelConstructor<T>,
   modelId: string,
-  includeRelationships: Array<string> = [],
+  includeRelationships: Array<string | RelationshipRequestDescriptor> = [],
   requestOptions: RequestOptions = {},
   customUrl?: string,
   subsequentRequestsOptions: RequestOptions
@@ -68,7 +68,8 @@ findOne<T extends HalModel>(
 
 * `subsequentRequestsOptions`: `RequestOptions`
   * optional
-  * additional options for relationship calls
+  * when specified, the specified request options will be used for the relationship calls which do not have request options specified through `includeRelationships` parameter
+  * if the specific relationship has request options specified in `includeRelationships`, `subsequentRequestsOptions` will be ignored for that API call
 
 #### find
 
@@ -81,19 +82,19 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 ```
 
 ```js
-find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: false, includeRelationships: Array<string>): Observable<Array<T>>;
+find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: false, includeRelationships: Array<string | RelationshipRequestDescriptor>): Observable<Array<T>>;
 ```
 
 ```js
-find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: true, includeRelationships: Array<string>, requestOptions: RequestOptions): Observable<HalDocument<T>>;
+find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: true, includeRelationships: Array<string | RelationshipRequestDescriptor>, requestOptions: RequestOptions): Observable<HalDocument<T>>;
 ```
 
 ```js
-find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, customUrl?: string): Observable<HalDocument<T> | Array<T>>;
+find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string | RelationshipRequestDescriptor>, requestOptions: RequestOptions, customUrl?: string): Observable<HalDocument<T> | Array<T>>;
 ```
 
 ```js
-find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, customUrl?: string, subsequentRequestsOptions?: RequestOptions, storePartialModels?: boolean): Observable<HalDocument<T> | Array<T>>;
+find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includeMeta: boolean, includeRelationships: Array<string | RelationshipRequestDescriptor>, requestOptions: RequestOptions, customUrl?: string, subsequentRequestsOptions?: RequestOptions, storePartialModels?: boolean): Observable<HalDocument<T> | Array<T>>;
 ```
 * `modelClass`
   * class of the models which are being fetched
@@ -113,7 +114,7 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 * `requestOptions`: `RequestOptions`
   * optional
   * additional request options
-  * those options will be used only for the main request, custom options for relationship calls can be set via `subsequentRequestsOptions`
+  * those options will be used only for the main request, custom options for relationship calls can be set via `includeRelationships` or `subsequentRequestsOptions`
 
 * `customUrl`: `string`
   * optional
@@ -121,7 +122,8 @@ find<T extends HalModel>(modelClass: ModelConstructor<T>, params: object, includ
 
 * `subsequentRequestsOptions`: `RequestOptions`
   * optional
-  * additional options for relationship calls
+  * when specified, the specified request options will be used for the relationship calls which do not have request options specified through `includeRelationships` parameter
+  * if the specific relationship has request options specified in `includeRelationships`, `subsequentRequestsOptions` will be ignored for that API call
 
 * `storePartialModels`: `boolean`
   * optional
@@ -236,7 +238,7 @@ delete<T extends HalModel>(model: T, requestOptions?: RequestOptions, options?: 
 #### fetchModelRelationships
 
 ```js
-fetchModelRelationships<T extends HalModel>(model: T, relationshipNames: string | Array<string>): Observable<T>;
+fetchModelRelationships<T extends HalModel>(model: T, relationshipNames: RelationshipRequestDescriptor | Array<RelationshipRequestDescriptor>): Observable<T>;
 ```
 
 * fetches one or more relationships of passed `model`

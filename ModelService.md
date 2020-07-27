@@ -9,7 +9,7 @@ constructor(protected datastore: DatastoreService, private modelClass: {new(...a
 #### findOne
 
 ```js
-findOne(modelId: string, includeRelationships: Array<string> = [], requestOptions: RequestOptions = {}, subsequentRequestsOptions: RequestOptions): Observable<Model>
+findOne(modelId: string, includeRelationships: Array<string | RelationshipRequestDescriptor>, requestOptions: RequestOptions = {}, subsequentRequestsOptions: RequestOptions): Observable<Model>
 ```
 
 * `modelId`: `string`
@@ -24,7 +24,8 @@ findOne(modelId: string, includeRelationships: Array<string> = [], requestOption
 
 * `subsequentRequestsOptions`: `RequestOptions`
   * optional
-  * additional options for relationship calls
+  * when specified, the specified request options will be used for the relationship calls which do not have request options specified through `includeRelationships` parameter
+  * if the specific relationship has request options specified in `includeRelationships`, `subsequentRequestsOptions` will be ignored for that API call
 
 #### find
 
@@ -40,7 +41,7 @@ find(params: object, includeMeta: true): Observable<HalDocument<Model>>;
 ```
 
 ```js
-find(params: object, includeMeta: boolean, includeRelationships: Array<string>, requestOptions: RequestOptions, subsequentRequestsOptions?: RequestOptions, customUrl?: string, storePartialModels?: string): Observable<HalDocument<Model>>;
+find(params: object, includeMeta: boolean, includeRelationships: Array<string | RelationshipRequestDescriptor>, requestOptions: RequestOptions, subsequentRequestsOptions?: RequestOptions, customUrl?: string, storePartialModels?: string): Observable<HalDocument<Model>>;
 ```
 
 * `params`: `object`
@@ -59,7 +60,8 @@ find(params: object, includeMeta: boolean, includeRelationships: Array<string>, 
 
 * `subsequentRequestsOptions`: `RequestOptions`
   * optional
-  * additional options for relationship calls
+  * when specified, the specified request options will be used for the relationship calls which do not have request options specified through `includeRelationships` parameter
+  * if the specific relationship has request options specified in `includeRelationships`, `subsequentRequestsOptions` will be ignored for that API call
 
 * `storePartialModels`: `boolean`
   * optional
