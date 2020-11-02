@@ -102,6 +102,9 @@ fetchRelationships(relationships: string | RelationshipRequestDescriptor | Array
 * fetches one or more model relationships
 * returns the original model
 * the original model is fetched from the local store
+* `requestOptions`
+    * optional
+    * options which will be passed to all requests
 
 #### getRelationship
 

@@ -226,6 +226,9 @@ fetchModelRelationships<T extends HalModel>(model: T, relationshipNames: Relatio
 * fetches one or more relationships of passed `model`
 * returns the original model which is passed through arguments
 * the original model is fetched from the local store (HTTP call won't be made)
+* `requestOptions`
+    * optional
+    * options which will be passed to all requests
 
 #### createModel
 
