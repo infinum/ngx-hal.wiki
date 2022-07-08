@@ -37,6 +37,9 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService, 
 * `links`: `RawHalLinks`
   * returns an object with the links to related resources
 
+* `modelType`: `string`
+  * a unique model identificator used for differentiating between the models when defining relationships via `string`s, see [`Circular dependencies in DefiningModelRelationships`](DefiningModelRelationships#circular-dependencies)
+
 ### Methods
 
 ### save
@@ -157,5 +160,3 @@ Model properties must be decorated with one of the following decorator:
 * [Attribute](Attribute)
 * [HasOne](HasOne)
 * [HasMany](HasMany)
-
-

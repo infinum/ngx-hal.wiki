@@ -18,6 +18,10 @@ constructor(public http: HttpClient) { }
 * `httpParamsOptions`
   * see [Query params encoding](QueryParamsEncoding)
 
+* `modelTypes`: `Array<typeof HalModel>`
+  * list of models that use string identificators when defining relationships, see more in the [`Guide`](DefiningModelRelationships)
+  * available from `ngx-hal@3`
+
 ### Methods
 
 #### buildUrl

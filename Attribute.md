@@ -6,6 +6,7 @@
   * optional
   * when omitted, the property value from the response will directly be used as a value of decorated model property
   * when `true`, an instance of property type class will be used as a value of decorated model property. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
+  * when `string`, the class will be searched in `DatastoreService.modelTypes` based on `modelType` (see [DefiningModelRelationships](DefiningModelRelationships#circular-dependencies))
   * when `truthy`, the value of `useClass` property will be used as a class for instantiating the property value. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
 
 * `transformResponseValue`: `(rawAttribute: any) => any`

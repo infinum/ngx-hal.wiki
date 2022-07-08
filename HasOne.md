@@ -12,6 +12,7 @@
 
 * `propertyClass`
   * optional
+  * possible values: any class or a string representing the model (see [DefiningModelRelationships](DefiningModelRelationships#circular-dependencies))
   * default: the type of the model property
   * when creating a relationship model, value of this property will be used for creating relationship class instances
 
