@@ -3,7 +3,9 @@
 * one-to-one relationships are specified using `HasOne` decorator
 * there are two ways of defining such relationships:
   * by using type
-  * by providing `propertyClass` in `HasOne` decorator
+  * by providing `propertyClass` in `HasOne` decorator:
+    * by providing a class (the class must extend `SimpleHalModel` or `HalModel`)
+    * by providing a function that return a class
 
 ### Examples
 
@@ -28,9 +30,29 @@ export class Car extends HalModel {
   })
   owner: User;
 }
-
 ```
-In this case, the type of the `owner` property (`User` in this case) won't be used to dermine what class has to be used when creating an owner, but instead, the value of `propertyClass` will be used (`CustomUserClass` in this case).
+In this case, the type of the `owner` property (`User` in this case) won't be used to dermine what class has to be used when creating an owner, but instead, the value of `propertyClass` will be used (`CustomUserClass` in this case). `CustomUserClass` must extend either `SimpleHalModel` or `HalModel`:
+```ts
+class CustomUserClass extends SimpleHalModel {}
+
+or
+
+class CustomUserClass extends HalModel {}
+```
+
+
+To avoid extending `CustomUserClass`, a function that returns `CustomUserClass` could be used:
+```ts
+class CustomUserClass {}
+
+@ModelConfig(...)
+export class Car extends HalModel {
+  @HasOne({
+    propertyClass: () => CustomUserClass
+  })
+  owner: User;
+}
+```
 
 ### Circular dependencies
 
