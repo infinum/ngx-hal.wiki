@@ -33,7 +33,7 @@ buildUrl(model?: HalModel): string;
 #### createHalDocument
 
 ```js
-createHalDocument<T extends HalModel>(rawResource: RawHalResource, modelClass: ModelConstructor<T>, rawResponse?: HttpResponse<any>): HalDocument<T>;
+createHalDocument<T extends HalModel>(rawResource: RawHalResource, modelClass: ModelConstructor<T> | ModelConstructorFn<T>, rawResponse?: HttpResponse<any>): HalDocument<T>;
 ```
 
 * returns an instance of `HalDocument` class or an instance of a class provided as a substitute for `HalDocument` class
@@ -46,7 +46,7 @@ createHalDocument<T extends HalModel>(rawResource: RawHalResource, modelClass: M
 
 ```js
 findOne<T extends HalModel>(
-  modelClass: ModelConstructor<T>,
+  modelClass: ModelConstructor<T> | ModelConstructorFn<T>,
   modelId: string,
   includeRelationships: Array<string | RelationshipRequestDescriptor> = [],
   requestOptions: RequestOptions = {},

@@ -2,12 +2,13 @@
 
 ### Options
 
-* `useClass`: `boolean` | `class`
+* `useClass`: `boolean` | `class` | `() => class`
   * optional
   * when omitted, the property value from the response will directly be used as a value of decorated model property
   * when `true`, an instance of property type class will be used as a value of decorated model property. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
   * when `string`, the class will be searched in `DatastoreService.modelTypes` based on `modelType` (see [DefiningModelRelationships](DefiningModelRelationships#circular-dependencies))
-  * when `truthy`, the value of `useClass` property will be used as a class for instantiating the property value. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
+  * when `function`, the function will be called and it is expected of function to return a class which should be instantiated
+  * when instance of `SimpleHalModel` or `HalModel`, the value of `useClass` property will be used as a class for instantiating the property value. While instantiating an instance of type class, the raw value of the property from the response will be passed as a first parameter to the constructor
 
 * `transformResponseValue`: `(rawAttribute: any) => any`
   * optional
@@ -84,13 +85,15 @@ class User extends HalModel {
 ```
 
 While parsing the user response, under the hood, `user.additionalInfo = new AdditionalUserInfo(rawResponse.additionalInfo)` will be performed on the instance of a user model which means that `user.additionalInfo` will be an instance of `AdditionalUserInfo` class.
+In this case `AdditionalUserInfo` must extend `SimpleHalModel`,
+```js
+class AdditionalUserInfo extends SimpleHalModel{}
+```
 
 #### Case 3
 
 ```js
-class SomeInfo {
-
-}
+class SomeInfo {}
 ```
 
 ```js
@@ -99,10 +102,27 @@ class User extends HalModel {
   public name: string;
 
   @Attribute({
-    useClass: SomeInfo
+    useClass: () => SomeInfo
   })
   public additionalInfo: AdditionalUserInfo;
 }
 ```
 
 While parsing the user response, under the hood, `user.additionalInfo = new SomeInfo(rawResponse.additionalInfo)` will be performed on the instance of a user model which means that `user.additionalInfo` will be an instance of `SomeInfo` class.
+
+#### Case 4
+
+```js
+class SomeInfo extends SimpleHalModel {}
+```
+
+```js
+class User extends HalModel {
+  @Attribute({
+    useClass: SomeInfo
+  })
+  public additionalInfo: AdditionalUserInfo;
+}
+```
+
+The behaviour of this case is the same as in `Case #3`. The difference is that instead of providing a function to `useClass`, a concreate class is provided. The provided class must extend `SimpleHalModel`.

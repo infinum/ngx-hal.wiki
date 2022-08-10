@@ -10,7 +10,7 @@
   * if your model property name and the property name fetched from the server are different, you can specify the external property name setting this property
   * this name will be used when parsing a response from server and also when generating a payload for sending it to the server
 
-* `propertyClass`
+* `propertyClass`: `string | ModelConstructor<any> | ModelConstructorFn<any>`
   * optional
   * possible values: any class or a string representing the model (see [DefiningModelRelationships](DefiningModelRelationships#circular-dependencies))
   * default: the type of the model property
@@ -33,3 +33,7 @@ export class User extends HalModel {
 ```
 
 In the example above, `car` property will contain an instance of `Car` class. `address` property will contain an instance of `CustomAddress` class.
+
+```js
+class CustomAddress extends SimpleHalModel {}
+```

@@ -2,9 +2,15 @@
 
 ### Options
 
-* `itemsType`: `ModelConstructor`
+* `itemsType`: `string | ModelConstructor<any> | ModelConstructorFn<any>`
   * mandatory
-  * a class which is used for creation of new elements
+  * when:
+    * `ModelConstructor<any>`
+      * it represents a class which is used for creation of new elements
+    * `ModelConstructorFn<any>`
+      * it represents a function which, when executed, returns a class which should be instantiated
+    * `string`
+      * similar to the case with `ModelConstructor<any>`, but instead of providing a concreate class, the class will be searched in `DatastoreService.modelTypes` based on `modelType` (see [DefiningModelRelationships](DefiningModelRelationships#circular-dependencies))
 
 * `includeInPayload`: `boolean`
   * optional
