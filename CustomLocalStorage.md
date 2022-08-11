@@ -22,3 +22,7 @@ class SomeCustomStorage extends HalStorage {}
 ### Use case #1
 
 If there is a need for some requests to be returned from local cache instead of making a request, `SomeCustomStorage` could implement `makeGetRequestWrapper` in a way that for those requests intercepts the original request, cancels it, and returns the value from the local cache.
+
+### Use case #2
+
+One of the implementations of a custom `HalStorage` can be seen in [Cacheable storage pull request](https://github.com/infinum/ngx-hal/pull/86)
