@@ -14,10 +14,16 @@ A decorator used for configuring a datastore service. It takes one argument, [`D
   * if provided, an instance of that class will be created while creating `HalDocument` instance
 
 * `cacheStrategy`: `CacheStrategy`
+  * optional
   * defines which caching stragery should be used
   * [possible values](https://github.com/infinum/ngx-hal/blob/master/projects/ngx-hal/src/lib/enums/cache-strategy.enum.ts)
-  * optional, default: CacheStrategy.NONE
+  * default: `CacheStrategy.NONE`
   * for more information see [Caching Strategies](CachingStrategies)
+  * when `CacheStrategy.CUSTOM`, `storage` property must be provided
+
+* `storage` : `HalStorage`
+  * required when `cacheStrategy` is set to `CacheStrategy.CUSTOM`
+  * see [Custom Local Storage](CustomLocalStorage) guide
 
 ### Example
 
