@@ -19,6 +19,6 @@ In this case, `cacheStrategy` must be set to `CacheStrategy.CUSTOM`, and an inst
 class SomeCustomStorage extends HalStorage {}
 ```
 
-# Use case #1
+### Use case #1
 
 If there is a need for some requests to be returned from local cache instead of making a request, `SomeCustomStorage` could implement `makeGetRequestWrapper` in a way that for those requests intercepts the original request, cancels it, and returns the value from the local cache.
