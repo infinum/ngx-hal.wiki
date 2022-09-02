@@ -7,11 +7,24 @@ constructor(resource: RawHalResource = {}, private datastore: DatastoreService, 
 ### Properties
 
 * `endpoint`: `string`
-  * used for build resource URLs
+  * used for building resource URLs
   * readonly
   * can be set via [`ModelConfig`](ModelConfig) decorator
   * default value: the value of `endpoint` property from the model decorator
   * NOTE: either this getter has to be implemented or `endpoint` must be specified in the model constructor
+
+* `modelEndpoints`: `ModelEndpoints`
+  * used for building resource URLs instead of `endpoint`
+  * readonly
+  * if provided, `singleResourceEndpoint` is used when:
+    * fetching a resource via the `findOne` method
+    * updating a resource via the `update` method
+  * if provided, `collectionEndpoint` is used when:
+    * fetching resources via the `find` method
+    * creating a resource
+  * both `singleResourceEndpoint` and `collectionEndpoint` support templated strings
+    * templated parts of an URL will be replaced with `requestOptions.params` and `requestOptions.routeParams`
+      * the difference between the two is that `routeParams` won't be sent in a request payload, they are used only for building templated URL
 
 * `type`: `string`
   * return unique name of the model class specified in the model decorator
