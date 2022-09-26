@@ -157,7 +157,7 @@ request<T extends HalModel>(method: string, url: string, requestOptions: Request
 
 * `singleResource`: `boolean`
   * set to true if single resource is expected in the response, false otherwise
-  * when true, `HalDocument<T>` will be returned, `T` otherwise
+  * when true, `T` will be returned, `HalDocument<T>` otherwise
 
 * `includeNetworkConfig`: `boolean`
   * see `url` parameter
@@ -220,6 +220,15 @@ delete<T extends HalModel>(model: T, requestOptions?: RequestOptions, options?: 
     * optional
     * default: `model.defaultUrlBuildFunction`
 * the model is removed from the local storage
+
+#### head
+
+```js
+head<T extends HalModel>(url: string, requestOptions?: RequestOptions): Observable<any>;
+```
+
+* makes `HEAD` request
+* `request options` (ones passed as an argument and the global ones) are passed in the request
 
 #### fetchModelRelationships
 
