@@ -107,6 +107,7 @@ getRelationshipUrl(relationshipName: string): string;
 ```
 
 * returns URL for fetching `relationshipName` relationship
+* `relationshipName` has to be defined in a model, otherwise, `null` will be returned even if the relationship is present in the model links
 
 #### fetchRelationships
 
