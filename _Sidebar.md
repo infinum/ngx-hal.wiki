@@ -14,6 +14,7 @@
   * [Attribute](Attribute)
   * [HasOne](HasOne)
   * [HasMany](HasMany)
+  * [Link](Link)
 * Guides
   * Model configuration
     * [Configuring an array attribute](ArrayAttributeGuide)
