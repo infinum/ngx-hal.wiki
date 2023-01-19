@@ -174,3 +174,4 @@ Model properties must be decorated with one of the following decorator:
 * [Attribute](Attribute)
 * [HasOne](HasOne)
 * [HasMany](HasMany)
+* [HasMany](Link)
