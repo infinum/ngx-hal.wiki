@@ -8,6 +8,7 @@
   * [Pagination](Pagination)
   * [FetchingRelationships](FetchingRelationships)
   * [HalStorage](HalStorage)
+  * [Helpers](Helpers)
 * Decorators
   * [DatastoreConfig](DatastoreConfig)
   * [ModelConfig](ModelConfig)

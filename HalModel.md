@@ -133,6 +133,14 @@ getRelationship<T extends HalModel>(relationshipName: string): T | HalDocument<T
 * it does NOT make an API call
 * if the resource is not in the local store, undefined will be returned
 
+#### refetch
+
+```js
+refetch(includeRelationships?: Array<string | RelationshipRequestDescriptor>, requestOptions?: RequestOptions): Observable<T>;
+```
+
+* re-fetches the model with provided options
+
 #### getPropertyData
 
 ```js
@@ -166,6 +174,14 @@ generateHeaders(): object;
 ```
 
 * maps model header attribute properties to a simple object and returns that object
+
+### populateModelMetadata
+
+```js
+populateModelMetadata(sourceModel): void;
+```
+
+* replaces source model data with a new one
 
 ### Decorators
 
