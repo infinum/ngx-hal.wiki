@@ -74,9 +74,10 @@ export class User extends HalModel {
 
 This might lead to runtime errors while accessing classes before their initialization. To avoid that, a special way of defining relationships could be used (Note: this is available from `ngx-hal@3`):
 
-* specify `modelType` (a unique string that represents that class) on one of the models (see `Car` model)
-* provide that string as a relationship identificator in the other model (see `User.favouriteOwnedCar` below)
-* register the model by adding it in the `DatastoreService.modelTypes` array
+1. specify `modelType` on one of the models (see `Car` model)
+   *  `modelType` is a unique string that represents that class (case sensitive)
+2. provide that string as a relationship identifier in the other model (see `User.favouriteOwnedCar` below)
+3. register the model by adding it in the `DatastoreService.modelTypes` array
 
 ```ts
 @ModelConfig(...)
