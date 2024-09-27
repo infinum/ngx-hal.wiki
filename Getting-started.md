@@ -28,8 +28,10 @@ Example of your `DatastoreService` class:
 import { HttpClient } from '@angular/common/http';
 import { DatastoreService, DatastoreConfig } from 'ngx-hal';
 
-@DatastoreConfig({})
-export class HalDatastoreService extends DatastoreService {
+@DatastoreConfig({
+  paginationClass: MyHalPagination, // your own class which extends Pagination
+})
+export class HalDatastoreService extends DatastoreService<MyHalPagination> {
   constructor(public httpClient: HttpClient) {
     super(httpClient);
   }
@@ -42,7 +44,7 @@ Model properties must be decorated with one of the following decorators: `Attrib
 ```js
 import { HalModel } from 'ngx-hal';
 
-export class User extends HalModel {
+export class User extends HalModel<MyHalPagination> {
   @Attribute()
   public name: string;
 }
@@ -52,15 +54,35 @@ You want to have a dedicated service which will handle all the external operatio
 
 ```js
 import { Injectable } from '@angular/core';
-import { ModelService, DatastoreService } from 'ngx-hal';
+import { ModelService } from 'ngx-hal';
+import { HalDatastoreService } from './hal-datastore.service';
 import { User } from '../../models/user.model';
 
 @Injectable()
 export class UserService extends ModelService<User> {
-  constructor(datastore: DatastoreService) {
+  constructor(datastore: HalDatastoreService) {
     super(datastore, User);
   }
 }
 ```
 
 TODO describe available operations on UserService
+
+### Recommendation
+
+To minimize vendor lock-in and to make future library updates easier, it is recommended to create a wrapper classes around `ngx-hal` constructs. Apart a wrapper around `Datastore` service (`HalDatastoreService` in the example above), it is recommended to create the following:
+
+- a wrapper around `HalModel` and `HalDocument` classes
+
+  ```js
+  class MyHalModel extends HalModel<MyHalPagination, HalDatastoreService> {}
+  ```
+
+  ```js
+  class MyHalDocument<T extends MyHalModel> extends HalDocument<T, MyHalPagination> {}
+  ```
+
+- a wrapper around model service
+  ```js
+  class HalModelService<T extends MyHalModel> extends ModelService<T, MyHalPagination> {}
+  ```
